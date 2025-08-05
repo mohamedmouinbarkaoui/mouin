@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <meta charset="utf8">
+         <title> formulaire</title>
+         <link rel="stylesheet" href="style.css">
+         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    </head>
+    <body>
+        <header>
+            <a href="index.html" target="_blank"> revenir à la page d acceuil </a>
+            <h1 style="text-align: center;">formulaire de demande de service</h1>
+        </header>
+        <section>
+            <form method="get" action="">
+                <fieldset>
+                    <legend> vos coordonnées </legend>
+                    <label for="nom"> nom </label>
+                    <input type="text" name="nom" id="nom" placeholder="ex.sae,rin" size="30" maxlength="20">
+                    <br><br>
+                     <label for="prenom"> prenom </label>
+                    <input type="text" name="prenom" id="prenom" placeholder="ex.itochi" size="30" maxlength="20">
+                </fieldset>
+                <fieldset>
+                    <legend> langages</legend>
+                    <p> cochez les langages que vous préferez</p>
+                    <input type="checkbox" name="html" id="html">
+                    <label for="html"> HTML </label>
+                    <br>
+                      <input type="checkbox" name="css" id="css">
+                    <label for="css"> CSS </label>
+                    <br>
+                      <input type="checkbox" name="javascript" id="javascript">
+                    <label for="javascript"> JS </label>
+                </fieldset>
+                <fieldset>
+                    <legend> age</legend>
+                    <p> veuillez indiquer la tranche d`age dans laquelle vous situez</p>
+                    <input type="radio" name="age" value="moins15" id="moins15">
+                    <label for="moins15">moins de 15 ans </label>
+                    <br>
+                    <input type="radio" name="age" value="15a25" id="15a25">
+                    <label for="15a25">15_25 ans </label>
+                    <br>
+                    <input type="radio" name="age" value="25a40" id="25a40">
+                    <label for="25a40">25_40 ans </label>
+                </fieldset>
+                <fieldset>
+                    <legend> pays</legend>
+                    <!--une liste déroulante-->
+                    <label for="pays"> dans quel pays habitez-vous?</label>
+                    <select name="pays" id="pays">
+                        <option value="tunisie"> tunisie</option>
+                        <option value="palestine"selected> palestine</option>
+                        <option value="canada"> canada</option>
+                        <option value="france"> france</option>
+                    </select>
+                </fieldset>
+                <fieldset>
+                    <legend> demande </legend>                     
+                    <label for="demande">decrire les services que vous voulez reçevoir </label>
+                    <br>
+                    <textarea name="demande" id="demande" rows="20" cols="100"></textarea>
+                </fieldset>
+                <button type="button" onclick="genererPDF()" style="background-color: rgb(149, 149, 152);">envoyer</button>
+            </form>
+        </section>    
+            <script> 
+                async function genererPDF(){
+                const {jsPDF} = window.jspdf;
+                const prenom=document.getElementById("prenom").value;
+                const nom=document.getElementById("nom").value;
+                const pays=document.getElementById("pays").value;
+                const demande=document.getElementById("demande").value;
+                const doc = new jsPDF();
+                doc. setFontSize(16);
+                doc.text(`prénom:${prenom}`,20,30);
+                doc.text(`nom:${nom}`,20,40);
+                doc.text(`pays:${pays}`,20,50);
+                //gestion de text multiligne
+                const texteFormat=doc.splitTextToSize(demande,200);
+                //insetion dans le pdf
+                doc.text("votre demande est :",20,80);
+                doc.text(texteFormat,10,100);
+                //generer le pdf
+                const blob=doc.output("blob");
+                //creer le url=adresse pour ce blod
+                const pdfURL=URL.createObjectURL(blob);
+                //ouvrir le pdf dans un nouvelle onglet
+                window.open(pdfURL,"_blank"); 
+            }
+            </script>
+    </body>
+</html>
